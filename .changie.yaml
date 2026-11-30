@@ -5,27 +5,18 @@ changelogPath: CHANGELOG.md
 versionExt: md
 versionFormat: '## {{.Version}} - {{.Time.Format "2006-01-02"}}'
 kindFormat: '### {{.Kind}}'
-changeFormat: '* {{if .Custom.Scope}}[{{.Custom.Scope}}] {{end}}{{.Body}}{{if .Custom.Issue}} ([#{{.Custom.Issue}}](https://github.com/flamfrosticboio/rissue.lua/issues/{{.Custom.Issue}})){{end}} ({{.Custom.Author}})'
+changeFormat: "* {{if .Custom.Scope}}[{{.Custom.Scope}}] {{end}}{{.Body}}{{if .Custom.Issue}} ([#{{.Custom.Issue}}](https://github.com/flamfrosticboio/rissue.lua/issues/{{.Custom.Issue}})){{end}} (by {{.Custom.Author}}){{if .Custom.BodyExtended}}\n\n  {{.Custom.BodyExtended}}{{end}}"
 kinds:
     - label: Features
       auto: minor
-      additionalChoices: &issue
-        - key: Issue
-          label: Issue number (optional)
-          type: string
-          optional: true
     - label: Bug Fixes
       auto: patch
-      additionalChoices: *issue
     - label: Performance
       auto: patch
-      additionalChoices: *issue
     - label: Breaking Changes
       auto: major
-      additionalChoices: *issue
     - label: Refactors
       auto: patch
-      additionalChoices: *issue
     - label: Docs
 newlines:
     afterChangelogHeader: 1
@@ -43,6 +34,12 @@ custom:
   - key: Author
     type: string
   - key: Scope
+    type: string
+    optional: true
+  - key: BodyExtended
+    type: string
+    optional: true
+  - key: Issue
     type: string
     optional: true
 footerFormat: |
