@@ -5,7 +5,7 @@ changelogPath: CHANGELOG.md
 versionExt: md
 versionFormat: '## {{.Version}} - {{.Time.Format "2006-01-02"}}'
 kindFormat: '### {{.Kind}}'
-changeFormat: '* {{.Body}}{{if .Custom.Issue}} ([#{{.Custom.Issue}}](https://github.com/flamfrosticboio/rissue.lua/issues/{{.Custom.Issue}})){{end}} ({{.Custom.Author}})'
+changeFormat: '* {{if .Custom.Scope}}[{{.Custom.Scope}}] {{end}}{{.Body}}{{if .Custom.Issue}} ([#{{.Custom.Issue}}](https://github.com/flamfrosticboio/rissue.lua/issues/{{.Custom.Issue}})){{end}} ({{.Custom.Author}})'
 kinds:
     - label: Features
       auto: minor
@@ -42,6 +42,9 @@ envPrefix: CHANGIE_
 custom:
   - key: Author
     type: string
+  - key: Scope
+    type: string
+    optional: true
 footerFormat: |
   **Tag:** [{{.Version}}](https://github.com/flamfrosticboio/rissue.lua/releases/tag/{{.Version}})
   {{- if .PreviousVersion}}
