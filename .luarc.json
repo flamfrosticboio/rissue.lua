@@ -2,15 +2,11 @@
     "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
     "runtime": {
         "version": "Lua 5.1",
-        "pathStrict": true
+        "pathStrict": true,
+        "path": ["lua/?.lua", "lua/?/init.lua"]
     },
     "workspace": {
-        "library": [
-            "${3rd}/luv/library",
-            "./lua",
-            ".types/lua-cjson",
-            ".types/dkjson"
-        ],
+        "library": ["${3rd}/luv/library", ".types/lua-cjson", ".types/dkjson"],
         "ignoreDir": ["test"]
     },
     "diagnostics": {
