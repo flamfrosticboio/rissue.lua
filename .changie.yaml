@@ -5,7 +5,9 @@ changelogPath: CHANGELOG.md
 versionExt: md
 versionFormat: '## {{.Version}} - {{.Time.Format "2006-01-02"}}'
 kindFormat: '### {{.Kind}}'
-changeFormat: "* {{if .Custom.Scope}}[{{.Custom.Scope}}] {{end}}{{.Body}}{{if .Custom.Issue}} ([#{{.Custom.Issue}}](https://github.com/flamfrosticboio/rissue.lua/issues/{{.Custom.Issue}})){{end}} (by {{.Custom.Author}}){{if .Custom.BodyExtended}}\n\n  {{.Custom.BodyExtended}}{{end}}"
+changeFormat: "* {{if .Custom.Scope}}[{{.Custom.Scope}}] {{end}}{{.Body}}
+  {{- if .Custom.Issue}} ({{range $i, $issue := splitList \",\" .Custom.Issue}}{{if $i}}, {{end}}[#{{trim $issue}}](https://github.com/flamfrosticboio/rissue.lua/issues/{{trim $issue}}){{end}}){{end}}
+  (by {{.Custom.Author}}){{if .Custom.BodyExtended}}\n\n  {{.Custom.BodyExtended}}{{end}}"
 kinds:
     - label: Features
       auto: minor
@@ -40,6 +42,7 @@ custom:
     type: string
     optional: true
   - key: Issue
+    label: Issue numbers, comma-separated (e.g. 12, 34)
     type: string
     optional: true
 footerFormat: |
