@@ -4,8 +4,8 @@ A plugin that abstracts issues and pull requests from git providers such as:
 
 - github
 - gitlab (planned on v0.3)
-- gitea (planned on v0.4)
-- forgejo (codeberg) (planned on v0.4)
+- gitea (planned on v0.6)
+- forgejo (codeberg) (planned on v0.6)
 
 This plugin can be extended for integrations for multiple plugins such as Snacks.
 
