@@ -85,9 +85,7 @@ run = "selene --config .selene.tests.toml test/"
 description = "Check changes with prek"
 run = "prek run --all-files"
 
-[tasks.change]
-description = "Create a changelog entry with the author filled in"
-run = '''
-name=$(git config user.name) || { echo "Set git user.name first"; exit 1; }
-changie new --custom Author="$name" "$@"
-'''
+[tasks.commit]
+alias = "c"
+description = "Create a changelog entry and commit it"
+run = "node scripts/commit.cjs"
